@@ -1,0 +1,101 @@
+version: v0.4
+project:
+  name: A finite fort certificate for the Zhao–Shan–Kang power-domination conjecture
+  description: For integers c ≥ 5 and k ≥ 2, put L = ⌈2k/3⌉. The power domination number of the
+    generalized Petersen graph P(ck,k) equals L if 2k has remainder 1 modulo 3. In the other two
+    residue classes it is either L or L + 1.
+  authors:
+  - Daniel Cahill
+  license: MIT
+  responsible_maintainers:
+  - Daniel Cahill
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C69
+sources:
+- title: A finite fort certificate for the Zhao–Shan–Kang power-domination conjecture
+  authors:
+  - Daniel Cahill
+  id: https://aixiv.online/abs/2612.11491v2
+  location: https://aixiv.online/abs/2612.11491v2
+  type: paper
+  relationship: formalizes
+  note: Daniel Cahill directed the work. AI contributions are recorded under automation.
+  license: unknown
+  author_endorsement: participated
+- title: Power domination in the generalized Petersen graphs
+  id: https://doi.org/10.7151/dmgt.2137
+  type: paper
+  relationship: background
+  note: Conjecture 9 on page 711 gives the parameter range and both conclusions.
+  authors:
+  - M. Zhao
+  - E. Shan
+  - L. Kang
+related_formalizations:
+- id: https://aixiv.online/src/2612.11491v2
+  relationship: adapts
+  note: Port of the accompanying Lean 4.19.0 standalone development. GP.powerDomination combines
+    GP.gammaP_spec with GP.conjecture9 so the minimum is specified without importing a choice of
+    minimizer.
+status:
+  scope: The two layers each have ck vertices. Edges connect corresponding vertices, consecutive
+    outer indices and inner indices at distance k modulo ck. Observation starts with the seeds and
+    their neighbours, then an observed vertex can force its only unobserved neighbour. The theorem
+    explicitly exhibits an attained minimum. It leaves the choice between the two possible values
+    open when the remainder is zero or two. The case c = 4 is outside Conjecture 9.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2 Astra Ultra
+    - OpenAI Codex (earlier model unspecified)
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.37.1 with its standard library. Lean tactics and kernel reduction, Lake builds,
+      axiom inspection and Comparator.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Apple silicon for the port. Earlier hardware not tracked.
+    prompting_notes: Preserve the hypotheses and conclusions of the preprint and verify the port
+      against an isolated statement.
+  spend_usd: not tracked
+  notes: OpenAI GPT-6.2 Astra Ultra contributed the original mathematics, code and draft. OpenAI
+    ChatGPT and Codex produced the Lean formalization, data checks and revision. OpenAI Codex (GPT-6)
+    ported the proof to Lean 4.37.1, prepared the standalone statement and ran local checks. Daniel
+    Cahill directed the research. No independent human peer review or priority determination is
+    claimed.
+fidelity:
+  divergences: The two layers each have ck vertices. Edges connect corresponding vertices, consecutive
+    outer indices and inner indices at distance k modulo ck. Observation starts with the seeds and
+    their neighbours, then an observed vertex can force its only unobserved neighbour. The theorem
+    explicitly exhibits an attained minimum. It leaves the choice between the two possible values
+    open when the remainder is zero or two. The case c = 4 is outside Conjecture 9.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Automated local checks of the named declarations, including Lean and Nanoda replay. No
+    separate human review is asserted.
+alignment:
+  namespace: GP
+  statements:
+  - source: Conjecture 9, both residue clauses
+    lean: GP.powerDomination
+    module: Solution
+    status: proved
+    note: The two layers each have ck vertices. Edges connect corresponding vertices, consecutive
+      outer indices and inner indices at distance k modulo ck. Observation starts with the seeds
+      and their neighbours, then an observed vertex can force its only unobserved neighbour. The
+      theorem explicitly exhibits an attained minimum. It leaves the choice between the two possible
+      values open when the remainder is zero or two. The case c = 4 is outside Conjecture 9.
+acknowledgements: Lean contributors, Comparator and Nanoda developers. Source authors and AI assistance
+  are listed above.
